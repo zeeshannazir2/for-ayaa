@@ -191,16 +191,17 @@ const WISHES = [
 ];
 const HEARTS = ["Joy", "Sukoon", "Barakah", "Laughter", "Noor", "Good health", "Love", "Peace", "Sweet dreams", "Ayaa"];  // inside the balloons
 const LETTER = [
-  "Assalamu alaikum " + (NAME || "you") + " 🌸",
-  "It's snowing here ❄️",
-  "It came the way you did,\nquietly, without telling anyone.\nOne flake, then another,\nand when I looked up\nit was everywhere.",
-  "Happy birthday, Aiman ❤️ You're my favourite person, and I wanted to make you something of your own instead of sending a wish I found somewhere.",
-  "May Allah give you a long, healthy life and keep your heart at peace. May He protect you and your family, make the hard things easy for you, and accept the duas you haven't told anyone about 🤲",
+  "Assalamu alaikum Ayaa 🌸",
+  "As you know, it was snowing here ❄️ and it's your birthday today. So, few words before I mention my message.",
+  "The snow came the way you did,\nquietly, without telling anyone.\nOne flake, then another.\nAnd when I looked up,\nit was everywhere.",
+  "Happy birthday, my love ❤️ You are my favourite person, as you know, and I wanted to make you something of your own instead of sending a wish I found somewhere.",
+  "May Allah Subhanahu wa Ta'ala give you a long, healthy life and keep your heart at peace. May He protect you and your family, always. And may He make the hard things easy for you, and accept the duas you haven't told anyone about, and you haven't even prayed yet 🤲",
   "And these aren't just for your birthday. I wish them for you every day. Today is just my excuse to message you and say it 😊",
   "May He keep you smiling, always. May your loved ones and my loved ones always be with us, and may we be together, InshAllah. Ameen."
 ];
 const WRITE_SPEED = 34;                // letters per second, when there is no recording
-const VOICE = { src: "", marks: [] };  // recording of the letter; marks: [start, end] in seconds for each paragraph and the name
+// the recording; marks: for each paragraph and the name, [seconds, letters written by then]
+const VOICE = { src: "voice.mp3", marks: [[[2.1,0],[2.66,8],[2.66,9],[2.88,16],[2.88,17],[3.44,21],[3.59,23]],[[3.58,0],[3.96,2],[3.96,3],[4.08,6],[4.08,7],[4.2,12],[4.2,13],[4.38,15],[4.38,16],[4.58,19],[4.58,20],[5.02,27],[5.02,28],[5.34,32],[5.49,34],[5.49,35],[6.3,38],[6.3,39],[6.6,43],[6.6,44],[6.78,48],[6.78,49],[7.18,57],[7.18,58],[7.58,64],[8.38,65],[8.48,68],[9.04,69],[9.6,72],[9.6,73],[9.96,78],[9.96,79],[10.22,85],[10.22,86],[10.48,87],[10.48,88],[10.78,95],[10.78,96],[11.0,98],[11.0,99],[11.38,107]],[[12.04,0],[12.48,3],[12.48,4],[12.76,8],[12.76,9],[13.06,13],[13.06,14],[13.26,17],[13.26,18],[13.48,21],[13.48,22],[13.66,25],[13.66,26],[13.88,30],[14.14,31],[14.5,39],[14.62,40],[14.76,47],[14.76,48],[15.14,55],[15.14,56],[15.62,63],[16.02,64],[16.22,67],[16.22,68],[16.64,74],[16.82,75],[17.08,79],[17.08,80],[17.46,88],[17.72,89],[18.04,92],[18.04,93],[18.22,97],[18.22,98],[18.36,99],[18.36,100],[18.6,106],[18.6,107],[18.88,110],[19.1,111],[19.44,113],[19.44,114],[19.64,117],[19.64,118],[20.12,129]],[[20.88,0],[21.44,5],[21.44,6],[21.8,15],[21.9,16],[22.12,18],[22.12,19],[22.36,23],[22.51,25],[23.58,26],[24.14,29],[24.14,30],[24.32,33],[24.32,34],[24.56,36],[24.56,37],[24.94,46],[24.94,47],[25.36,54],[25.36,55],[25.64,57],[25.64,58],[25.8,61],[25.8,62],[26.02,67],[26.02,68],[26.54,71],[26.54,72],[26.7,73],[26.7,74],[26.98,80],[26.98,81],[27.16,83],[27.16,84],[27.34,88],[27.34,89],[27.58,92],[27.58,93],[28.0,102],[28.0,103],[28.94,105],[28.94,106],[29.28,110],[29.28,111],[29.86,114],[29.86,115],[30.6,122],[30.6,123],[30.82,125],[30.82,126],[31.1,133],[31.1,134],[31.32,135],[31.32,136],[31.56,140],[31.56,141],[31.7,142],[31.7,143],[31.98,148],[31.98,149],[32.46,159]],[[32.46,0],[33.68,3],[33.68,4],[33.98,9],[33.98,10],[34.46,19],[34.46,20],[34.58,22],[34.58,23],[34.86,29],[34.86,30],[35.12,34],[35.12,35],[35.28,38],[35.28,39],[35.48,40],[35.48,41],[35.74,46],[35.74,47],[36.22,54],[36.22,55],[36.58,59],[36.58,60],[36.9,63],[36.9,64],[37.14,68],[37.14,69],[37.38,73],[37.38,74],[37.64,79],[37.64,80],[37.84,82],[37.84,83],[38.24,89],[38.24,90],[38.52,93],[38.52,94],[38.68,96],[38.68,97],[39.06,104],[39.06,105],[39.42,108],[39.42,109],[39.76,112],[39.76,113],[39.94,117],[39.94,118],[40.4,125],[40.4,126],[40.86,133],[41.58,134],[42.14,137],[42.14,138],[42.4,141],[42.4,142],[42.72,144],[42.72,145],[43.44,149],[43.44,150],[43.62,153],[43.62,154],[43.88,158],[43.88,159],[44.22,165],[44.22,166],[44.54,170],[44.54,171],[44.8,174],[44.8,175],[45.08,179],[45.08,180],[45.44,183],[45.44,184],[45.74,190],[45.74,191],[45.92,194],[45.92,195],[46.16,199],[46.16,200],[46.4,203],[46.4,204],[46.86,211],[46.86,212],[47.12,216],[47.12,217],[47.52,223],[47.52,224],[47.92,230],[47.92,231],[48.62,234],[48.62,235],[48.78,238],[48.78,239],[49.2,246],[49.2,247],[49.48,251],[49.48,252],[49.84,258],[49.84,259],[50.14,262],[50.29,264]],[[50.14,0],[50.8,3],[50.8,4],[51.16,9],[51.16,10],[51.88,16],[51.88,17],[52.08,21],[52.08,22],[52.32,25],[52.32,26],[52.54,30],[52.54,31],[52.96,40],[52.96,41],[53.2,42],[53.2,43],[53.54,47],[53.54,48],[53.74,52],[53.74,53],[54.04,56],[54.04,57],[54.24,60],[54.24,61],[54.6,66],[54.6,67],[54.94,71],[54.94,72],[55.34,77],[55.34,78],[55.62,80],[55.62,81],[55.82,85],[55.82,86],[56.04,88],[56.04,89],[56.46,95],[56.46,96],[56.72,98],[56.72,99],[57.06,106],[57.06,107],[57.34,110],[57.34,111],[57.48,114],[57.48,115],[57.78,118],[57.78,119],[58.0,121],[58.15,123]],[[58.0,0],[59.2,3],[59.2,4],[59.44,6],[59.44,7],[59.74,11],[59.74,12],[59.9,15],[59.9,16],[60.4,24],[60.4,25],[61.02,32],[61.02,33],[61.44,36],[61.44,37],[61.68,41],[61.68,42],[62.0,47],[62.0,48],[62.36,52],[62.36,53],[62.6,56],[62.6,57],[62.74,59],[62.74,60],[63.02,65],[63.02,66],[63.38,70],[63.38,71],[64.24,77],[64.24,78],[64.54,80],[64.54,81],[64.8,85],[64.8,86],[65.08,89],[65.08,90],[65.4,93],[65.4,94],[65.62,97],[65.62,98],[65.82,100],[65.82,101],[66.04,103],[66.04,104],[66.4,113],[66.4,114],[67.08,124],[67.08,125],[69.54,131]],[[69.54,0],[70.04,4],[70.04,5],[70.42,8],[70.57,10]]] };
 const SECRET = "I love you, " + (NAME || "always");  // three taps on the moon
 /* ----------------------------------------------------- */
 const $ = i => document.getElementById(i), B = document.body, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -378,6 +379,7 @@ document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(+b.data
 const split = t => window.Intl?.Segmenter ? [...new Intl.Segmenter().segment(t)].map(x => x.segment) : t.match(/\P{M}[\uFE0F\u200D\p{M}]*/gu);
 let lines = [], job = 0, follow = true;
 const voice = VOICE.src ? new Audio(VOICE.src) : null; if (voice) voice.preload = 'auto';
+let lost = !voice; voice?.addEventListener('error', () => lost = true);
 const hush = () => { if (voice) voice.pause(); };
 const sheet = $('sheet');
 { const add = (t, c) => { const p = document.createElement('p'), a = document.createElement('span'), b = document.createElement('i'); if (c) p.className = c; b.textContent = t; p.append(a, b); $('ink').append(p); lines.push({ g: split(t), a, b }); };
@@ -386,18 +388,19 @@ $('again').onclick = () => reset();
 const upTo = (l, n) => { l.a.textContent = l.g.slice(0, n).join(''); l.b.textContent = l.g.slice(n).join(''); };
 const fit = () => { sheet.style.height = Math.min(sheet.scrollHeight, $('post').clientHeight - 40 - 44 - 50) + 'px'; };
 const wrote = () => { job++; lines.forEach(l => upTo(l, l.g.length)); $('all').classList.add('gone'); document.querySelector('#ink .again').classList.remove('wait'); };
-const write = () => { const me = ++job; let li = 0, n = 0, then = performance.now(), rest = 250;
+const write = () => { const me = ++job; let li = 0, n = 0, heard = -1, stuck = 0, then = performance.now(), rest = 250;
   const step = now => { if (me !== job) return; let d = Math.min(now - then, 100); then = now;
-    const m = voice && !voice.paused && VOICE.marks[li];
-    if (m) { if (voice.currentTime < m[0] - .25) { requestAnimationFrame(step); return; } rest = 0; n = Math.max(n, lines[li].g.length * (voice.currentTime + .25 - m[0]) / (m[1] - m[0])); }
+    const m = !lost && VOICE.marks[li];
+    if (m) { const v = voice.currentTime; if (v !== heard) { heard = v; stuck = 0; } else if ((stuck += d) > 5000) lost = true; // no sound coming: carry on without it
+      rest = 0; const T = v + .12; let k = m.findIndex(q => q[0] > T); n = k < 0 ? m.at(-1)[1] : k ? m[k - 1][1] + (m[k][1] - m[k - 1][1]) * (T - m[k - 1][0]) / (m[k][0] - m[k - 1][0]) : 0; }
     if (rest > 0) rest -= d; else { if (!m) n += d * WRITE_SPEED / 1000; const l = lines[li]; upTo(l, n | 0);
       if (follow) { const q = l.b.getClientRects()[0], v = sheet.getBoundingClientRect(); if (q && q.bottom > v.top + v.height * .8) sheet.scrollTop += Math.max(.6, (q.bottom - v.top - v.height * .8) * .08); }
-      if (n >= l.g.length) { li++; n = 0; rest = 320; if (li === lines.length) return wrote(); } }
+      if (n >= l.g.length) { upTo(l, l.g.length); li++; n = 0; rest = 320; if (li === lines.length) return wrote(); } }
     requestAnimationFrame(step); }; requestAnimationFrame(step); };
 for (const e of ['wheel', 'touchmove', 'keydown']) sheet.addEventListener(e, () => follow = false, { passive: true });
 $('all').onclick = () => { follow = false; wrote(); };
 document.fonts?.load?.('500 22px Caveat');
-const read = now => { if (voice && now !== true) { voice.currentTime = 0; voice.muted = muted; voice.play().catch(() => {}); } $('post').classList.add('read'); rain = 1; follow = true; lines.forEach(l => upTo(l, 0)); $('all').classList.remove('gone'); document.querySelector('#ink .again').classList.add('wait'); sheet.style.height = 0; sheet.scrollTop = 0; void sheet.offsetHeight; fit(); if (now === true || calm) wrote(); else { const me = ++job; setTimeout(() => me === job && write(), 1800); } };
+const read = now => { if (voice && now !== true) { voice.currentTime = 0; voice.muted = muted; lost = false; voice.play().catch(() => lost = true); } $('post').classList.add('read'); rain = 1; follow = true; lines.forEach(l => upTo(l, 0)); $('all').classList.remove('gone'); document.querySelector('#ink .again').classList.add('wait'); sheet.style.height = 0; sheet.scrollTop = 0; void sheet.offsetHeight; fit(); if (now === true || calm) wrote(); else { const me = ++job; setTimeout(() => me === job && write(), 1800); } };
 addEventListener('resize', () => $('post').classList.contains('read') && fit());
 $('env').onclick = () => { read(); if (!voice) [72, 76, 79, 84].forEach((m, i) => note(m, i * .18, .22, 2.4)); burst(W / 2, H * .5, 50, 9); };
 const reset = () => { job++; hush(); $('post').classList.remove('read'); $('s3').classList.remove('done'); fls.forEach(f => { f.classList.remove('open'); delete f.dataset.w; }); opened = 0; cgs.forEach(c => c.classList.remove('out')); heartOn = 0; turn = 0; tick = 0; lit = .25;
