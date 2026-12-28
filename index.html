@@ -112,6 +112,7 @@ body:not([data-s="0"]):not([data-s="6"]) #moon{pointer-events:none}
 #ice div{position:absolute;left:0;right:0;bottom:7%;text-align:center;color:#0b3a44;font-weight:600;pointer-events:none;padding:0 24px}
 #ice button{display:block;margin:10px auto 0;min-height:44px;padding:0 20px;border-radius:99px;background:#0b3a44;color:#f2fbfc;font-size:15px;pointer-events:auto}
 #love{position:absolute;inset:0;z-index:8;display:grid;place-items:center;text-align:center;padding:24px;background:#04161bcc;font:600 clamp(52px,15vw,104px)/1.05 Caveat,"Segoe Print",cursive;color:#ffd3dc;text-shadow:0 0 30px #ff6f8f;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .9s,visibility .9s}
+#love{align-content:center;gap:14px}#love small{font:400 clamp(20px,5.4vw,28px)/1.2 "Yeseva One",Georgia,serif;color:#fff6ea;text-shadow:none}
 #love.on{opacity:1;visibility:visible}
 #boat{animation:row 26s ease-in-out infinite alternate}
 @keyframes row{from{transform:translate(500px,290px)}to{transform:translate(680px,290px)}}
@@ -164,7 +165,7 @@ body:not([data-s="0"]):not([data-s="6"]) #moon{pointer-events:none}
   <div id="sky"></div>
   <div class="say s5"><h1>Pop the hearts</h1><p id="bp">Each one is hiding something for you.</p><button class="go" data-go="4" id="toEnv" disabled>One last thing</button></div>
 
-  <div class="say s6"><div id="nm">Aiman</div><p id="hint">There's a secret message for you on this page. Find it.</p><button class="again" id="again">Turn back the clock</button></div>
+  <div class="say s6"><div id="nm">Aiman</div><p id="hint">There's a secret message for you on this page. When you find it, you'll know.</p><button class="again" id="again">Turn back the clock</button></div>
   <button id="peaks" aria-label="Call to the mountains"></button>
   <button id="lake" aria-label="Float a lantern on the lake"></button>
   <div id="ice"><canvas id="ic"></canvas><div>The window has frosted over.<br>Wipe it with your finger.<button id="melt">Melt it for me</button></div></div>
@@ -318,7 +319,7 @@ $('cake').addEventListener('pointerdown', e => { try { e.target.releasePointerCa
 addEventListener('pointermove', e => { if (stage === 3 && (e.buttons || e.pointerType === 'touch')) blow(cds.indexOf(document.elementFromPoint(e.clientX, e.clientY))); });
 
 /* secret: one tap on the moon at the lake */
-let loveT; $('love').textContent = SECRET; const HINT = $('hint').textContent;
+let loveT; { const a = document.createElement('small'), b = document.createElement('div'); a.textContent = 'You found it'; b.textContent = SECRET; $('love').append(a, b); } const HINT = $('hint').textContent;
 const secret = () => { if (stage !== 6) return; $('love').classList.add('on'); [60, 67, 72, 76, 79, 84].forEach((m, i) => note(m, i * .14, .22, 3)); burst(W / 2, H * .45, 60, 9); clearTimeout(loveT); loveT = setTimeout(() => { $('love').classList.remove('on'); $('hint').textContent = 'You found it.'; }, 5200); };
 $('moon').addEventListener('click', secret); $('moon').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') secret(); });
 
@@ -392,7 +393,7 @@ const go = (s, quiet) => {
 };
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(+b.dataset.go));
 const split = t => window.Intl?.Segmenter ? [...new Intl.Segmenter().segment(t)].map(x => x.segment) : t.match(/\P{M}[\uFE0F\u200D\p{M}]*/gu);
-let lines = [], job = 0, follow = true;
+let lines = [], job = 0;
 const voice = VOICE.src ? new Audio(VOICE.src) : null; if (voice) voice.preload = 'auto';
 let lost = !voice; voice?.addEventListener('error', () => lost = true);
 const hush = () => { if (voice) voice.pause(); };
@@ -403,18 +404,21 @@ $('again').onclick = () => reset();
 const upTo = (l, n) => { l.a.textContent = l.g.slice(0, n).join(''); l.b.textContent = l.g.slice(n).join(''); };
 const fit = () => { sheet.style.height = Math.min(sheet.scrollHeight, $('post').clientHeight - 40 - 44 - 6) + 'px'; };
 const wrote = () => { job++; lines.forEach(l => upTo(l, l.g.length)); document.querySelector('#ink .again').classList.remove('wait'); };
+let pos = 0, handsOff = 0;
+const chase = (q, d) => { if (!q || performance.now() < handsOff) return; const v = sheet.getBoundingClientRect(), gap = q.bottom - (v.top + v.height * .62); if (Math.abs(sheet.scrollTop - pos) > 2) pos = sheet.scrollTop;
+  if (gap > 1 || q.top < v.top) { pos = Math.max(0, Math.min(sheet.scrollHeight - sheet.clientHeight, pos + gap * Math.min(1, d * .004))); sheet.scrollTop = pos; } };
 const write = () => { const me = ++job; let li = 0, n = 0, heard = -1, stuck = 0, then = performance.now(), rest = 250;
   const step = now => { if (me !== job) return; let d = Math.min(now - then, 100); then = now;
     const m = !lost && VOICE.marks[li];
     if (m) { const v = voice.currentTime; if (v !== heard) { heard = v; stuck = 0; } else if ((stuck += d) > 5000) lost = true; // no sound coming: carry on without it
       rest = 0; const T = v + .12; let k = m.findIndex(q => q[0] > T); n = k < 0 ? m.at(-1)[1] : k ? m[k - 1][1] + (m[k][1] - m[k - 1][1]) * (T - m[k - 1][0]) / (m[k][0] - m[k - 1][0]) : 0; }
     if (rest > 0) rest -= d; else { if (!m) n += d * WRITE_SPEED / 1000; const l = lines[li]; upTo(l, n | 0);
-      if (follow) { const q = l.b.getClientRects()[0], v = sheet.getBoundingClientRect(); if (q && q.bottom > v.top + v.height * .8) sheet.scrollTop += Math.max(.6, (q.bottom - v.top - v.height * .8) * .08); }
-      if (n >= l.g.length) { upTo(l, l.g.length); li++; n = 0; rest = 320; if (li === lines.length) return wrote(); } }
+      chase(l.b.getClientRects()[0], d);
+      if (n >= l.g.length) { upTo(l, l.g.length); li++; n = 0; rest = 320; if (li === lines.length) { wrote(); if (performance.now() > handsOff) sheet.scrollTo({ top: sheet.scrollHeight, behavior: calm ? 'auto' : 'smooth' }); return; } } }
     requestAnimationFrame(step); }; requestAnimationFrame(step); };
-for (const e of ['wheel', 'touchmove', 'keydown']) sheet.addEventListener(e, () => follow = false, { passive: true });
+for (const e of ['wheel', 'touchmove', 'keydown']) sheet.addEventListener(e, () => handsOff = performance.now() + 2500, { passive: true });
 document.fonts?.load?.('500 22px Caveat');
-const read = now => { if (voice && now !== true) { voice.currentTime = 0; voice.muted = muted; lost = false; voice.play().catch(() => lost = true); } $('post').classList.add('read'); rain = 1; follow = true; lines.forEach(l => upTo(l, 0)); document.querySelector('#ink .again').classList.add('wait'); sheet.style.height = 0; sheet.scrollTop = 0; void sheet.offsetHeight; fit(); if (now === true || calm) wrote(); else { const me = ++job; setTimeout(() => me === job && write(), 1800); } };
+const read = now => { if (voice && now !== true) { voice.currentTime = 0; voice.muted = muted; lost = false; voice.play().catch(() => lost = true); } $('post').classList.add('read'); rain = 1; pos = 0; handsOff = 0; lines.forEach(l => upTo(l, 0)); document.querySelector('#ink .again').classList.add('wait'); sheet.style.height = 0; sheet.scrollTop = 0; void sheet.offsetHeight; fit(); if (now === true || calm) wrote(); else { const me = ++job; setTimeout(() => me === job && write(), 1800); } };
 addEventListener('resize', () => stage === 6 && areas());
 addEventListener('resize', () => $('post').classList.contains('read') && fit());
 $('env').onclick = () => { read(); if (!voice) [72, 76, 79, 84].forEach((m, i) => note(m, i * .18, .22, 2.4)); burst(W / 2, H * .5, 50, 9); };
