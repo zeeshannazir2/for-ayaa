@@ -13,7 +13,7 @@ html,body{height:100%}
 body{margin:0;overflow:hidden;background:var(--night);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 #world{position:relative;height:100%;overflow:hidden;background:linear-gradient(#08262d,#0f4650 58%,#1f5a60)}
 #world>canvas,#land{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#land{top:auto;bottom:0;height:46%}
+#land{top:auto;bottom:0;height:46%;overflow:visible}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 :focus-visible{outline:3px solid var(--moon);outline-offset:4px;border-radius:12px}
 h1{font:400 clamp(34px,8.5vw,58px)/1.08 "Yeseva One",Georgia,serif;margin:0;text-wrap:balance}
@@ -93,6 +93,26 @@ body:not([data-s="0"]) #moon{pointer-events:none}
 #all.gone{opacity:0;pointer-events:none}
 .read #env{display:none}.read #paper{display:block}
 #snow{z-index:0}
+[data-s="6"] .s6{opacity:1;visibility:visible;transform:none}
+.s6{top:25%;z-index:2;pointer-events:none}.s6 button{pointer-events:auto}
+#nm{font:600 clamp(84px,25vw,150px)/1 Caveat,"Segoe Print",cursive;color:#fff3d8;text-shadow:0 0 26px #ffcf7d99}
+.s6 .again{font-weight:600;min-height:44px;margin-top:6px;text-decoration:underline;text-underline-offset:4px}
+[data-s="6"] #moon{transform:translateY(-34vh) scale(.36)}
+[data-s="6"] #garden{transform:translate(-50%,105%)}
+body:is([data-s="1"],[data-s="2"],[data-s="6"]) #moon{pointer-events:auto;cursor:pointer;z-index:3}
+#lake{position:absolute;left:0;right:0;bottom:0;height:34%;display:none;z-index:1}
+[data-s="6"] #lake{display:block}
+.lan{position:absolute;width:var(--z);aspect-ratio:60/104;margin:calc(var(--z)*-1.1) 0 0 calc(var(--z)/-2);pointer-events:none;animation:drift 38s linear forwards}
+.lan svg{display:block;width:100%;overflow:visible;animation:lb 3s ease-in-out infinite alternate}
+@keyframes drift{from{transform:none}to{transform:translateX(var(--dx))}}
+@keyframes lb{from{transform:translateY(-1.5px) rotate(-1.5deg)}to{transform:translateY(1.5px) rotate(1.5deg)}}
+#ice{position:absolute;inset:0;z-index:6;display:none;transition:opacity 1.4s;touch-action:none;cursor:pointer}
+[data-s="6"] #ice{display:block}#ice.melt{opacity:0;pointer-events:none}
+#ice canvas{position:absolute;inset:0;width:100%;height:100%}
+#ice div{position:absolute;left:0;right:0;bottom:7%;text-align:center;color:#0b3a44;font-weight:600;pointer-events:none;padding:0 24px}
+#ice button{display:block;margin:10px auto 0;min-height:44px;padding:0 20px;border-radius:99px;background:#0b3a44;color:#f2fbfc;font-size:15px;pointer-events:auto}
+#love{position:absolute;inset:0;z-index:8;display:grid;place-items:center;text-align:center;padding:24px;background:#04161bcc;font:600 clamp(52px,15vw,104px)/1.05 Caveat,"Segoe Print",cursive;color:#ffd3dc;text-shadow:0 0 30px #ff6f8f;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .9s,visibility .9s}
+#love.on{opacity:1;visibility:visible}
 #boat{animation:row 26s ease-in-out infinite alternate}
 @keyframes row{from{transform:translate(500px,290px)}to{transform:translate(680px,290px)}}
 .read~#snd{display:none}.read #env{display:none}.read #paper{display:block}
@@ -144,6 +164,11 @@ body:not([data-s="0"]) #moon{pointer-events:none}
   <div id="sky"></div>
   <div class="say s5"><h1>Pop the hearts</h1><p id="bp">Each one is hiding something for you.</p><button class="go" data-go="4" id="toEnv" disabled>One last thing</button></div>
 
+  <div class="say s6"><div id="nm">Aiman</div><p>Tap the lake. Every lantern is a dua for you.</p><button class="again" id="again">Turn back the clock</button></div>
+  <button id="lake" aria-label="Float a lantern on the lake"></button>
+  <div id="ice"><canvas id="ic"></canvas><div>The window has frosted over.<br>Wipe it with your finger.<button id="melt">Melt it for me</button></div></div>
+  <div id="love" role="status"></div>
+
   <div id="post">
     <button id="env"><span>Tap to open your letter</span><svg viewBox="0 0 320 210" aria-hidden="true"><rect width="320" height="210" rx="10" fill="#f58ba3"/><path d="M0 200L130 95H190L320 200Q320 210 310 210H10Q0 210 0 200Z" fill="#ffa9bb"/><path d="M4 4Q160 0 316 4L176 122Q160 134 144 122Z" fill="#e06a87"/><rect class="trim" x="7" y="7" width="306" height="196" rx="6"/><g fill="#a02a4b" opacity=".8"><path transform="translate(30 178) scale(0.8 .8)" d="M0 20C-15 20-17 1-5-7C2-12 9-12 10-21C20-8 17 20 0 20Z"/><path transform="translate(62 186) scale(0.6 .8)" d="M0 20C-15 20-17 1-5-7C2-12 9-12 10-21C20-8 17 20 0 20Z"/><path transform="translate(290 178) scale(-0.8 .8)" d="M0 20C-15 20-17 1-5-7C2-12 9-12 10-21C20-8 17 20 0 20Z"/><path transform="translate(258 186) scale(-0.6 .8)" d="M0 20C-15 20-17 1-5-7C2-12 9-12 10-21C20-8 17 20 0 20Z"/></g><circle cx="160" cy="118" r="29" fill="#a02a4b"/><circle cx="160" cy="118" r="24" fill="none" stroke="#d9687f"/><path transform="translate(160 118) scale(.7)" d="M0 26V12C-5 15-10 15-14 13L-11 9L-22 6L-17 1L-25-6L-15-7L-16-15L-7-10L0-26L7-10L16-15L15-7L25-6L17 1L22 6L11 9L14 13C10 15 5 15 0 12Z" fill="#ffd3a8"/></svg></button>
     <article id="paper"><div class="rod"></div><div class="sheet" id="sheet" tabindex="0" aria-label="Your letter"><div class="ink" id="ink"></div></div><div class="rod"></div><button id="all">Show it all at once</button></article>
@@ -174,7 +199,9 @@ const LETTER = [
   "And these aren't just for your birthday. I wish them for you every day. Today is just my excuse to message you and say it 😊",
   "May He keep you smiling, always. May your loved ones and my loved ones always be with us, and may we be together, InshAllah. Ameen."
 ];
-const WRITE_SPEED = 34;                // letters per second
+const WRITE_SPEED = 34;                // letters per second, when there is no recording
+const VOICE = { src: "", marks: [] };  // recording of the letter; marks: [start, end] in seconds for each paragraph and the name
+const SECRET = "I love you, " + (NAME || "always");  // three taps on the moon
 /* ----------------------------------------------------- */
 const $ = i => document.getElementById(i), B = document.body, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 $('hb').textContent = 'Happy birthday, ' + (NAME || 'my favourite person');
@@ -288,6 +315,36 @@ cds.forEach((c, i) => c.onclick = () => blow(i));
 $('cake').addEventListener('pointerdown', e => { try { e.target.releasePointerCapture(e.pointerId); } catch {} });
 addEventListener('pointermove', e => { if (stage === 3 && (e.buttons || e.pointerType === 'touch')) blow(cds.indexOf(document.elementFromPoint(e.clientX, e.clientY))); });
 
+/* secret: three taps on the moon */
+let taps = [], loveT; $('love').textContent = SECRET;
+$('moon').addEventListener('click', () => { if (!stage) return; const t = performance.now(); taps = taps.filter(x => t - x < 1800).concat(t); note(84 + taps.length * 2, 0, .16, .8); if (taps.length < 3) return; taps = [];
+  $('love').classList.add('on'); [60, 67, 72, 76, 79, 84].forEach((m, i) => note(m, i * .14, .22, 3)); burst(W / 2, H * .45, 60, 9); clearTimeout(loveT); loveT = setTimeout(() => $('love').classList.remove('on'), 4800); });
+
+/* the frosted window */
+const ic = $('ic'), ix = ic.getContext('2d'); let wiped = new Set(), wiping = null;
+const frost = () => { const d = Math.min(devicePixelRatio || 1, 2); $('ice').classList.remove('melt'); wiped = new Set(); wiping = null; document.querySelectorAll('.lan').forEach(e => e.remove());
+  ic.width = W * d; ic.height = H * d; ix.setTransform(d, 0, 0, d, 0, 0); ix.globalCompositeOperation = 'source-over';
+  const g = ix.createLinearGradient(0, 0, W * .4, H); g.addColorStop(0, '#e9f5f7'); g.addColorStop(.5, '#c3dde3'); g.addColorStop(1, '#dff0f3'); ix.fillStyle = g; ix.fillRect(0, 0, W, H);
+  for (let i = 0; i < 1400; i++) { ix.globalAlpha = R() * .5; ix.fillStyle = R() < .6 ? '#fff' : '#9cc4cd'; ix.beginPath(); ix.arc(R() * W, R() * H, R() * 1.8, 0, 7); ix.fill(); }
+  ix.strokeStyle = '#fff'; ix.lineCap = 'round';
+  const fern = (x, y, a, l, w) => { if (l < 5) return; const X = x + Math.cos(a) * l, Y = y + Math.sin(a) * l; ix.globalAlpha = .75; ix.lineWidth = w; ix.beginPath(); ix.moveTo(x, y); ix.lineTo(X, Y); ix.stroke(); for (let k = 1; k < 5; k++) for (const q of [-1, 1]) fern(x + (X - x) * k / 5, y + (Y - y) * k / 5, a + q * 1.02, l * .36 * (1.1 - k / 6), w * .6); };
+  for (let i = 0; i < 26; i++) { const e = i % 4, u = R(); fern(e < 2 ? e * W : u * W, e < 2 ? u * H : (e - 2) * H, Math.atan2(H / 2 - (e < 2 ? u * H : (e - 2) * H), W / 2 - (e < 2 ? e * W : u * W)) + (R() - .5) * 1.3, 60 + R() * 110, 1.8); }
+  ix.globalAlpha = 1; ix.globalCompositeOperation = 'destination-out'; };
+const melt = () => { if ($('ice').classList.contains('melt')) return; $('ice').classList.add('melt'); wiping = null; [72, 76, 79, 84, 88].forEach((m, i) => note(m, i * .15, .2, 2.6)); [[.3, .5], [.7, .3]].forEach(([x, y]) => light(W * x, y)); };
+const wipe = e => { const r = ic.getBoundingClientRect(), x = e.clientX - r.x, y = e.clientY - r.y, w = Math.max(46, W * .07), p = wiping || [x - .1, y]; ix.lineWidth = w; ix.strokeStyle = '#000'; ix.lineCap = 'round'; ix.beginPath(); ix.moveTo(...p); ix.lineTo(x, y); ix.stroke();
+  const n = Math.ceil(Math.hypot(x - p[0], y - p[1]) / 16) + 1; for (let i = 0; i <= n; i++) { const a = p[0] + (x - p[0]) * i / n, b = p[1] + (y - p[1]) * i / n; if (b > H * .18 && b < H * .48) wiped.add((a / W * 12 | 0) + ',' + (b / H * 20 | 0)); }
+  wiping = [x, y]; if (wiped.size > 44) { wiped = new Set(); setTimeout(melt, 700); } };
+$('ice').addEventListener('pointerdown', e => { if (e.target.id === 'melt') return; wiping = null; try { $('ice').setPointerCapture(e.pointerId); } catch {} wipe(e); });
+$('ice').addEventListener('pointermove', e => wiping && wipe(e));
+for (const n of ['pointerup', 'pointercancel']) $('ice').addEventListener(n, () => wiping = null);
+$('melt').onclick = melt;
+
+/* lanterns: v is how far down the lake, 0 far to 1 near */
+const light = (x, v) => { const h = H * .46, k = Math.max(W / 1200, h / 400), y = H - h + (h - 400 * k) + (222 + v * 84) * k, d = document.createElement('div'); d.className = 'lan'; d.style.cssText = `left:${x}px;top:${y}px;--z:${20 + v * 22}px;--dx:${(R() - .4) * 90}px;z-index:${1 + (v > .5)}`;
+  d.innerHTML = `<svg viewBox="0 0 60 104" aria-hidden="true"><circle cx="30" cy="34" r="58" fill="url(#lamp)"/><path d="M14 16Q30 6 46 16L42 56H18Z" fill="#ffb648"/><path d="M20 17Q30 11 40 17L37 54H23Z" fill="#ffe7a3"/><path d="M14 16Q30 6 46 16L45 21Q30 12 15 21ZM18 52H42V57H18Z" fill="#b3263f"/><path d="M10 57H50L44 64H16Z" fill="#7a3d1c"/><path d="M22 68H38M19 76H41M24 84H36M27 92H33" stroke="#ffd98a" stroke-width="3" stroke-linecap="round" opacity=".5"/></svg>`;
+  $('world').insertBefore(d, $('lake')); note([67, 69, 72, 74, 76, 79, 81][R() * 7 | 0], 0, .2, 2.4); const all = document.querySelectorAll('.lan'); if (all.length > 14) all[0].remove(); };
+$('lake').onclick = e => { const r = $('lake').getBoundingClientRect(), key = !e.detail; light(key ? W * (.1 + R() * .8) : e.clientX - r.x, key ? R() : Math.max(0, Math.min(1, (e.clientY - r.y) / r.height * 1.25))); };
+
 /* balloons */
 const lanes = [14, 62, 36, 86, 50, 22, 74], tint = [['#ffb3c0', '#e8375f', '#8f0f33'], ['#ffd9e4', '#f27fa2', '#b03a66'], ['#ead4ff', '#a978dc', '#5f3492']];
 $('sky').innerHTML = `<svg width="0" height="0" style="position:absolute"><defs>${tint.map((c, i) => `<radialGradient id="b${i}" cx=".32" cy=".28" r=".85"><stop offset="0" stop-color="${c[0]}"/><stop offset=".45" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></radialGradient>`).join('')}</defs></svg>`;
@@ -314,31 +371,36 @@ moon.addEventListener('keydown', e => { const d = { ArrowRight: 6, ArrowUp: 6, A
 const go = (s, quiet) => {
   stage = s; B.dataset.s = s; rain = s > 0; if (s) { turn = 180; lit = Math.max(lit, .85); draw(); }
   if (s === 1 && !quiet) { tune(); for (let i = 0; i < 6; i++) setTimeout(() => burst(W * (i ? .15 + R() * .7 : .5), H * (i ? .12 + R() * .35 : .45), i ? 34 : 70, i ? 7 : 10), i * 480); }
-  if (s === 5) inflate(); else if (s === 4) $('sky').querySelectorAll('.bl').forEach(e => e.remove());
+  if (s === 6) { hush(); job++; frost(); } if (s === 5) inflate(); else if (s === 4) $('sky').querySelectorAll('.bl').forEach(e => e.remove());
   if (s === 3 && !quiet) note(72, .3, .2);
 };
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(+b.dataset.go));
 const split = t => window.Intl?.Segmenter ? [...new Intl.Segmenter().segment(t)].map(x => x.segment) : t.match(/\P{M}[\uFE0F\u200D\p{M}]*/gu);
 let lines = [], job = 0, follow = true;
+const voice = VOICE.src ? new Audio(VOICE.src) : null; if (voice) voice.preload = 'auto';
+const hush = () => { if (voice) voice.pause(); };
 const sheet = $('sheet');
 { const add = (t, c) => { const p = document.createElement('p'), a = document.createElement('span'), b = document.createElement('i'); if (c) p.className = c; b.textContent = t; p.append(a, b); $('ink').append(p); lines.push({ g: split(t), a, b }); };
-  LETTER.forEach(t => add(t)); add(FROM, 'sign'); const b = document.createElement('button'); b.className = 'again wait'; b.textContent = 'Turn back the clock'; b.onclick = () => reset(); $('ink').append(b); }
+  LETTER.forEach(t => add(t)); add(FROM, 'sign'); const b = document.createElement('button'); b.className = 'again wait'; b.textContent = 'Now look outside'; b.onclick = () => go(6); $('ink').append(b); }
+$('again').onclick = () => reset();
 const upTo = (l, n) => { l.a.textContent = l.g.slice(0, n).join(''); l.b.textContent = l.g.slice(n).join(''); };
 const fit = () => { sheet.style.height = Math.min(sheet.scrollHeight, $('post').clientHeight - 40 - 44 - 50) + 'px'; };
-const wrote = () => { job++; lines.forEach(l => upTo(l, l.g.length)); $('all').classList.add('gone'); document.querySelector('.again').classList.remove('wait'); };
+const wrote = () => { job++; lines.forEach(l => upTo(l, l.g.length)); $('all').classList.add('gone'); document.querySelector('#ink .again').classList.remove('wait'); };
 const write = () => { const me = ++job; let li = 0, n = 0, then = performance.now(), rest = 250;
   const step = now => { if (me !== job) return; let d = Math.min(now - then, 100); then = now;
-    if (rest > 0) rest -= d; else { n += d * WRITE_SPEED / 1000; const l = lines[li]; upTo(l, n | 0);
+    const m = voice && !voice.paused && VOICE.marks[li];
+    if (m) { if (voice.currentTime < m[0] - .25) { requestAnimationFrame(step); return; } rest = 0; n = Math.max(n, lines[li].g.length * (voice.currentTime + .25 - m[0]) / (m[1] - m[0])); }
+    if (rest > 0) rest -= d; else { if (!m) n += d * WRITE_SPEED / 1000; const l = lines[li]; upTo(l, n | 0);
       if (follow) { const q = l.b.getClientRects()[0], v = sheet.getBoundingClientRect(); if (q && q.bottom > v.top + v.height * .8) sheet.scrollTop += Math.max(.6, (q.bottom - v.top - v.height * .8) * .08); }
       if (n >= l.g.length) { li++; n = 0; rest = 320; if (li === lines.length) return wrote(); } }
     requestAnimationFrame(step); }; requestAnimationFrame(step); };
 for (const e of ['wheel', 'touchmove', 'keydown']) sheet.addEventListener(e, () => follow = false, { passive: true });
 $('all').onclick = () => { follow = false; wrote(); };
 document.fonts?.load?.('500 22px Caveat');
-const read = now => { $('post').classList.add('read'); rain = 1; follow = true; lines.forEach(l => upTo(l, 0)); $('all').classList.remove('gone'); document.querySelector('.again').classList.add('wait'); sheet.style.height = 0; sheet.scrollTop = 0; void sheet.offsetHeight; fit(); if (now === true || calm) wrote(); else { const me = ++job; setTimeout(() => me === job && write(), 1800); } };
+const read = now => { if (voice && now !== true) { voice.currentTime = 0; voice.muted = muted; voice.play().catch(() => {}); } $('post').classList.add('read'); rain = 1; follow = true; lines.forEach(l => upTo(l, 0)); $('all').classList.remove('gone'); document.querySelector('#ink .again').classList.add('wait'); sheet.style.height = 0; sheet.scrollTop = 0; void sheet.offsetHeight; fit(); if (now === true || calm) wrote(); else { const me = ++job; setTimeout(() => me === job && write(), 1800); } };
 addEventListener('resize', () => $('post').classList.contains('read') && fit());
-$('env').onclick = () => { read(); [72, 76, 79, 84].forEach((m, i) => note(m, i * .18, .22, 2.4)); burst(W / 2, H * .5, 50, 9); };
-const reset = () => { job++; $('post').classList.remove('read'); $('s3').classList.remove('done'); fls.forEach(f => { f.classList.remove('open'); delete f.dataset.w; }); opened = 0; cgs.forEach(c => c.classList.remove('out')); heartOn = 0; turn = 0; tick = 0; lit = .25;
+$('env').onclick = () => { read(); if (!voice) [72, 76, 79, 84].forEach((m, i) => note(m, i * .18, .22, 2.4)); burst(W / 2, H * .5, 50, 9); };
+const reset = () => { job++; hush(); $('post').classList.remove('read'); $('s3').classList.remove('done'); fls.forEach(f => { f.classList.remove('open'); delete f.dataset.w; }); opened = 0; cgs.forEach(c => c.classList.remove('out')); heartOn = 0; turn = 0; tick = 0; lit = .25;
   $('toCake').disabled = $('toPost').disabled = true; $('wish').textContent = 'Seven flowers, seven wishes. Tap one.'; $('ch').textContent = 'Make a wish'; $('cp').textContent = 'Take your time. Then swipe across the candles to blow them out.'; go(0); draw(); };
 draw(); requestAnimationFrame(frame);
 
