@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>For you, at midnight</title>
-<meta name="claude:search" content="An interactive birthday card set in a snowy night garden by Dal Lake in Kashmir, with a shikara and chinar leaves. The reader wipes a frosted window, turns a moon-shaped clock to midnight, opens seven flowers that each hold a wish, blows out candles, pops heart balloons unrolls a letter read aloud as it writes itself, and floats lanterns on the lake. Music-box sound. Also: birthday web page, digital greeting card, e-card.">
+<meta name="claude:search" content="An interactive birthday card set in a snowy night garden by Dal Lake in Kashmir, with a shikara and chinar leaves. The reader wipes a frosted window, turns a moon-shaped clock to midnight, opens seven flowers that each hold a wish, blows out candles, pops heart balloons unrolls a letter read aloud as it writes itself, and looks for a secret hidden in the last scene. Music-box sound. Also: birthday web page, digital greeting card, e-card.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Figtree:wght@400;600&family=Yeseva+One&display=swap">
 <style>
@@ -25,7 +25,7 @@ p{margin:0;text-wrap:balance}
 [data-s="1"] #moon{transform:translateY(-26vh) scale(.5)}
 [data-s="2"] #moon{transform:translateY(-36vh) scale(.3)}
 [data-s="3"] #moon,[data-s="4"] #moon,[data-s="5"] #moon{transform:translateY(-44vh) scale(.2);opacity:0}
-body:not([data-s="0"]) #moon{pointer-events:none}
+body:not([data-s="0"]):not([data-s="6"]) #moon{pointer-events:none}
 
 .say{position:absolute;left:0;right:0;padding:0 24px;text-align:center;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .8s,transform .8s,visibility .8s}
 [data-s="0"] .s0,[data-s="1"] .s1,[data-s="2"] .s2,[data-s="3"] .s3,[data-s="5"] .s5{opacity:1;visibility:visible;transform:none;transition-delay:.5s}
@@ -89,8 +89,6 @@ body:not([data-s="0"]) #moon{pointer-events:none}
 #paper .sign{font-size:1.45em;font-weight:600;color:var(--deep);margin:0}
 #paper .again{font:600 16px Figtree,sans-serif;color:#a02a4b;min-height:44px;margin-top:10px;text-decoration:underline;text-underline-offset:4px;transition:opacity .6s}
 .again.wait{opacity:0;pointer-events:none}
-#all{display:block;margin:6px auto 0;min-height:44px;padding:0 18px;border-radius:99px;background:#08262de0;font-size:15px;transition:opacity .5s}
-#all.gone{opacity:0;pointer-events:none}
 .read #env{display:none}.read #paper{display:block}
 #snow{z-index:0}
 [data-s="6"] .s6{opacity:1;visibility:visible;transform:none}
@@ -99,9 +97,11 @@ body:not([data-s="0"]) #moon{pointer-events:none}
 .s6 .again{font-weight:600;min-height:44px;margin-top:6px;text-decoration:underline;text-underline-offset:4px}
 [data-s="6"] #moon{transform:translateY(-34vh) scale(.36)}
 [data-s="6"] #garden{transform:translate(-50%,105%)}
-body:is([data-s="1"],[data-s="2"],[data-s="6"]) #moon{pointer-events:auto;cursor:pointer;z-index:3}
-#lake{position:absolute;left:0;right:0;bottom:0;height:34%;display:none;z-index:1}
-[data-s="6"] #lake{display:block}
+[data-s="6"] #moon{pointer-events:auto;cursor:pointer;z-index:3}
+#lake,#peaks{position:absolute;left:0;right:0;display:none;z-index:1}#lake{bottom:0}
+[data-s="6"] #lake,[data-s="6"] #peaks{display:block}
+.echo{position:absolute;font:600 var(--f) Caveat,"Segoe Print",cursive;color:#eaf6f7;text-shadow:0 0 14px #9fd3da;pointer-events:none;opacity:0;z-index:2;animation:echo 2.6s ease-out var(--w) forwards}
+@keyframes echo{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}25%{opacity:var(--o)}100%{opacity:0;transform:translate(-50%,-150%) scale(1.15)}}
 .lan{position:absolute;width:var(--z);aspect-ratio:60/104;margin:calc(var(--z)*-1.1) 0 0 calc(var(--z)/-2);pointer-events:none;animation:drift 38s linear forwards}
 .lan svg{display:block;width:100%;overflow:visible;animation:lb 3s ease-in-out infinite alternate}
 @keyframes drift{from{transform:none}to{transform:translateX(var(--dx))}}
@@ -130,11 +130,11 @@ body:is([data-s="1"],[data-s="2"],[data-s="6"]) #moon{pointer-events:auto;cursor
     <path d="M-900 214H2100V400H-900Z" fill="url(#lk)"/>
     <g stroke="#8fc3c6" stroke-width="1.6" stroke-linecap="round" opacity=".3"><path d="M395 236h70M520 228h44M640 238h90M760 229h50M430 282h60M700 290h84M560 252h30M150 240h90M950 236h110M230 280h70M1010 286h80"/></g>
     <g id="trees"></g>
-    <g id="boat"><ellipse cx="0" cy="-22" rx="80" ry="46" fill="url(#lamp)"/><path d="M-60 9H62L50 15H-48Z" fill="#ffd98a" opacity=".18"/>
+    <g id="glide"><g id="boat"><ellipse cx="0" cy="-22" rx="80" ry="46" fill="url(#lamp)"/><path d="M-60 9H62L50 15H-48Z" fill="#ffd98a" opacity=".18"/>
       <path d="M-98-13C-72 2-40 8 0 8S74 2 104-19C92 4 70 13 40 14H-36C-66 13-86 4-98-13Z" fill="#8a4a22"/><path d="M-98-13C-72 2-40 8 0 8S74 2 104-19C82-5 44 1 0 1S-72-3-98-13Z" fill="#d18a45"/>
       <path d="M-40 1V-34M-13 4V-34M14 4V-34M41 1V-34" stroke="#e9b64c" stroke-width="2.4"/><path d="M-48-33Q0-58 49-33L46-27H-45Z" fill="#c22f50"/><path d="M-48-33Q0-58 49-33L48-30Q0-54-47-30Z" fill="#fff5ea"/><path d="M-45-27H46L41-20L35-27L29-20L23-27L17-20L11-27L5-20L0-27L-6-20L-12-27L-18-20L-24-27L-30-20L-36-27L-41-20Z" fill="#e9b64c"/>
       <path d="M-40-26Q-30-12-39 0ZM41-26Q31-12 40 0Z" fill="#e4577a"/><path d="M-28 1Q0-9 29 1V5H-28Z" fill="#a02a4b"/><circle cx="1" cy="-17" r="3.6" fill="#fff0c0"/>
-      <path d="M68-1C66-16 70-25 77-25S87-16 86-4Z" fill="#4a3a35"/><circle cx="77" cy="-30" r="5" fill="#d9a27c"/><path d="M71-32Q77-40 83-32Z" fill="#f2e6d2"/><path d="M70-16L58 16" stroke="#e0b070" stroke-width="2.2"/><path d="M58 28C49 21 52 13 58 17C64 13 67 21 58 28Z" fill="#e0b070"/></g>
+      <path d="M68-1C66-16 70-25 77-25S87-16 86-4Z" fill="#4a3a35"/><circle cx="77" cy="-30" r="5" fill="#d9a27c"/><path d="M71-32Q77-40 83-32Z" fill="#f2e6d2"/><path d="M70-16L58 16" stroke="#e0b070" stroke-width="2.2"/><path d="M58 28C49 21 52 13 58 17C64 13 67 21 58 28Z" fill="#e0b070"/></g></g>
     <path d="M-900 330Q-100 268 480 318T1300 300T2100 320V400H-900Z" fill="#0a2a30"/><path d="M-900 330Q-100 268 480 318T1300 300T2100 320V326Q1720 332 1300 308T480 326Q-100 278-900 340Z" fill="#a9cdd1" opacity=".55"/>
   </svg>
 
@@ -164,14 +164,15 @@ body:is([data-s="1"],[data-s="2"],[data-s="6"]) #moon{pointer-events:auto;cursor
   <div id="sky"></div>
   <div class="say s5"><h1>Pop the hearts</h1><p id="bp">Each one is hiding something for you.</p><button class="go" data-go="4" id="toEnv" disabled>One last thing</button></div>
 
-  <div class="say s6"><div id="nm">Aiman</div><p>Tap the lake. Every lantern is a dua for you.</p><button class="again" id="again">Turn back the clock</button></div>
+  <div class="say s6"><div id="nm">Aiman</div><p id="hint">There's a secret message for you on this page. Find it.</p><button class="again" id="again">Turn back the clock</button></div>
+  <button id="peaks" aria-label="Call to the mountains"></button>
   <button id="lake" aria-label="Float a lantern on the lake"></button>
   <div id="ice"><canvas id="ic"></canvas><div>The window has frosted over.<br>Wipe it with your finger.<button id="melt">Melt it for me</button></div></div>
   <div id="love" role="status"></div>
 
   <div id="post">
     <button id="env"><span>Tap to open your letter</span><svg viewBox="0 0 320 210" aria-hidden="true"><rect width="320" height="210" rx="10" fill="#f58ba3"/><path d="M0 200L130 95H190L320 200Q320 210 310 210H10Q0 210 0 200Z" fill="#ffa9bb"/><path d="M4 4Q160 0 316 4L176 122Q160 134 144 122Z" fill="#e06a87"/><rect class="trim" x="7" y="7" width="306" height="196" rx="6"/><g fill="#a02a4b" opacity=".8"><path transform="translate(30 178) scale(0.8 .8)" d="M0 20C-15 20-17 1-5-7C2-12 9-12 10-21C20-8 17 20 0 20Z"/><path transform="translate(62 186) scale(0.6 .8)" d="M0 20C-15 20-17 1-5-7C2-12 9-12 10-21C20-8 17 20 0 20Z"/><path transform="translate(290 178) scale(-0.8 .8)" d="M0 20C-15 20-17 1-5-7C2-12 9-12 10-21C20-8 17 20 0 20Z"/><path transform="translate(258 186) scale(-0.6 .8)" d="M0 20C-15 20-17 1-5-7C2-12 9-12 10-21C20-8 17 20 0 20Z"/></g><circle cx="160" cy="118" r="29" fill="#a02a4b"/><circle cx="160" cy="118" r="24" fill="none" stroke="#d9687f"/><path transform="translate(160 118) scale(.7)" d="M0 26V12C-5 15-10 15-14 13L-11 9L-22 6L-17 1L-25-6L-15-7L-16-15L-7-10L0-26L7-10L16-15L15-7L25-6L17 1L22 6L11 9L14 13C10 15 5 15 0 12Z" fill="#ffd3a8"/></svg></button>
-    <article id="paper"><div class="rod"></div><div class="sheet" id="sheet" tabindex="0" aria-label="Your letter"><div class="ink" id="ink"></div></div><div class="rod"></div><button id="all">Show it all at once</button></article>
+    <article id="paper"><div class="rod"></div><div class="sheet" id="sheet" tabindex="0" aria-label="Your letter"><div class="ink" id="ink"></div></div><div class="rod"></div></article>
   </div>
   <button id="snd" aria-pressed="false" aria-label="Mute sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9Z"/><path class="w" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="x" d="m17 9.5 5 5m0-5-5 5"/></svg></button>
 </div>
@@ -316,10 +317,24 @@ cds.forEach((c, i) => c.onclick = () => blow(i));
 $('cake').addEventListener('pointerdown', e => { try { e.target.releasePointerCapture(e.pointerId); } catch {} });
 addEventListener('pointermove', e => { if (stage === 3 && (e.buttons || e.pointerType === 'touch')) blow(cds.indexOf(document.elementFromPoint(e.clientX, e.clientY))); });
 
-/* secret: three taps on the moon */
-let taps = [], loveT; $('love').textContent = SECRET;
-$('moon').addEventListener('click', () => { if (!stage) return; const t = performance.now(); taps = taps.filter(x => t - x < 1800).concat(t); note(84 + taps.length * 2, 0, .16, .8); if (taps.length < 3) return; taps = [];
-  $('love').classList.add('on'); [60, 67, 72, 76, 79, 84].forEach((m, i) => note(m, i * .14, .22, 3)); burst(W / 2, H * .45, 60, 9); clearTimeout(loveT); loveT = setTimeout(() => $('love').classList.remove('on'), 4800); });
+/* secret: one tap on the moon at the lake */
+let loveT; $('love').textContent = SECRET; const HINT = $('hint').textContent;
+const secret = () => { if (stage !== 6) return; $('love').classList.add('on'); [60, 67, 72, 76, 79, 84].forEach((m, i) => note(m, i * .14, .22, 3)); burst(W / 2, H * .45, 60, 9); clearTimeout(loveT); loveT = setTimeout(() => { $('love').classList.remove('on'); $('hint').textContent = 'You found it.'; }, 5200); };
+$('moon').addEventListener('click', secret); $('moon').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') secret(); });
+
+/* where the drawing sits on this screen */
+const landY = v => { const h = H * .46, k = Math.max(W / 1200, h / 400); return H - 400 * k + v * k; };
+const areas = () => { const a = landY(214), t = Math.max(H * .5, landY(0)); $('lake').style.height = H - a + 'px'; $('peaks').style.top = t + 'px'; $('peaks').style.height = a - t + 'px'; };
+
+/* the mountains call her name back */
+$('peaks').onclick = e => { const x = e.detail ? e.clientX : W / 2, y = e.detail ? e.clientY : landY(110); burst(x, y, 0, 0);
+  for (let i = 0; i < 22; i++) ps.push({ x: x + (R() - .5) * 30, y, vx: (R() - .5) * 4, vy: -R() * 2.6, r: 1.5 + R() * 3, a: 0, s: 0, c: '#eef8f9', l: 1, f: .012 });
+  [0, 1, 2, 3].forEach(i => { const d = document.createElement('div'); d.className = 'echo'; d.textContent = NAME || 'Happy birthday'; d.style.cssText = `left:${Math.max(60, Math.min(W - 60, x + [0, 78, -70, 30][i]))}px;top:${y - i * 26}px;--f:${46 - i * 8}px;--o:${1 - i * .2};--w:${i * .48}s`; $('world').append(d); setTimeout(() => d.remove(), 4600); note(79 - i * 2, i * .48, .26 / (1 + i * .7), 2.2); }); };
+
+/* the shikara rows on and leaves hearts behind */
+let rowing; const row = () => { const q = $('boat').getBoundingClientRect(); [60, 64, 67].forEach((m, i) => note(m, i * .2, .2, 1.8));
+  for (let i = 0; i < 4; i++) setTimeout(() => { const b = $('boat').getBoundingClientRect(), d = document.createElement('div'); d.className = 'echo'; d.textContent = '♥'; d.style.cssText = `left:${b.x + b.width * (.35 + R() * .3)}px;top:${b.y}px;--f:${20 + R() * 16}px;--o:1;--w:0s;color:#ff8fa6;text-shadow:0 0 12px #ff6f8f`; $('world').append(d); setTimeout(() => d.remove(), 2700); }, i * 420);
+  if (rowing?.playState === 'running') return; rowing = $('glide').animate([{ transform: 'translate(0,0)' }, { transform: 'translate(95px,3px)', offset: .3, easing: 'ease-in-out' }, { transform: 'translate(0,0)' }], { duration: calm ? 1 : 11000, easing: 'cubic-bezier(.3,0,.3,1)' }); };
 
 /* the frosted window */
 const ic = $('ic'), ix = ic.getContext('2d'); let wiped = new Set(), wiping = null;
@@ -344,7 +359,7 @@ $('melt').onclick = melt;
 const light = (x, v) => { const h = H * .46, k = Math.max(W / 1200, h / 400), y = H - h + (h - 400 * k) + (222 + v * 84) * k, d = document.createElement('div'); d.className = 'lan'; d.style.cssText = `left:${x}px;top:${y}px;--z:${20 + v * 22}px;--dx:${(R() - .4) * 90}px;z-index:${1 + (v > .5)}`;
   d.innerHTML = `<svg viewBox="0 0 60 104" aria-hidden="true"><circle cx="30" cy="34" r="58" fill="url(#lamp)"/><path d="M14 16Q30 6 46 16L42 56H18Z" fill="#ffb648"/><path d="M20 17Q30 11 40 17L37 54H23Z" fill="#ffe7a3"/><path d="M14 16Q30 6 46 16L45 21Q30 12 15 21ZM18 52H42V57H18Z" fill="#b3263f"/><path d="M10 57H50L44 64H16Z" fill="#7a3d1c"/><path d="M22 68H38M19 76H41M24 84H36M27 92H33" stroke="#ffd98a" stroke-width="3" stroke-linecap="round" opacity=".5"/></svg>`;
   $('world').insertBefore(d, $('lake')); note([67, 69, 72, 74, 76, 79, 81][R() * 7 | 0], 0, .2, 2.4); const all = document.querySelectorAll('.lan'); if (all.length > 14) all[0].remove(); };
-$('lake').onclick = e => { const r = $('lake').getBoundingClientRect(), key = !e.detail; light(key ? W * (.1 + R() * .8) : e.clientX - r.x, key ? R() : Math.max(0, Math.min(1, (e.clientY - r.y) / r.height * 1.25))); };
+$('lake').onclick = e => { const b = $('boat').getBoundingClientRect(); if (e.detail && e.clientX > b.x + b.width * .1 && e.clientX < b.right - b.width * .1 && e.clientY > b.y + b.height * .2 && e.clientY < b.bottom) return row(); const r = $('lake').getBoundingClientRect(), key = !e.detail; light(key ? W * (.1 + R() * .8) : e.clientX - r.x, key ? R() : Math.max(0, Math.min(1, (e.clientY - r.y) / (r.height * .5)))); };
 
 /* balloons */
 const lanes = [14, 62, 36, 86, 50, 22, 74], tint = [['#ffb3c0', '#e8375f', '#8f0f33'], ['#ffd9e4', '#f27fa2', '#b03a66'], ['#ead4ff', '#a978dc', '#5f3492']];
@@ -372,7 +387,7 @@ moon.addEventListener('keydown', e => { const d = { ArrowRight: 6, ArrowUp: 6, A
 const go = (s, quiet) => {
   stage = s; B.dataset.s = s; rain = s > 0; if (s) { turn = 180; lit = Math.max(lit, .85); draw(); }
   if (s === 1 && !quiet) { tune(); for (let i = 0; i < 6; i++) setTimeout(() => burst(W * (i ? .15 + R() * .7 : .5), H * (i ? .12 + R() * .35 : .45), i ? 34 : 70, i ? 7 : 10), i * 480); }
-  if (s === 6) { hush(); job++; document.querySelectorAll('.lan').forEach(e => e.remove()); if (!quiet) [72, 76, 79, 84, 88].forEach((m, i) => note(m, i * .15, .18, 2.6)); [[.3, .5], [.7, .3]].forEach(([x, y]) => light(W * x, y)); } if (s === 5) inflate(); else if (s === 4) $('sky').querySelectorAll('.bl').forEach(e => e.remove());
+  if (s === 6) { hush(); job++; document.querySelectorAll('.lan').forEach(e => e.remove()); if (!quiet) [72, 76, 79, 84, 88].forEach((m, i) => note(m, i * .15, .18, 2.6)); $('hint').textContent = HINT; areas(); } if (s === 5) inflate(); else if (s === 4) $('sky').querySelectorAll('.bl').forEach(e => e.remove());
   if (s === 3 && !quiet) note(72, .3, .2);
 };
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(+b.dataset.go));
@@ -386,8 +401,8 @@ const sheet = $('sheet');
   LETTER.forEach(t => add(t)); add(FROM, 'sign'); const b = document.createElement('button'); b.className = 'again wait'; b.textContent = 'Now look outside'; b.onclick = () => go(6); $('ink').append(b); }
 $('again').onclick = () => reset();
 const upTo = (l, n) => { l.a.textContent = l.g.slice(0, n).join(''); l.b.textContent = l.g.slice(n).join(''); };
-const fit = () => { sheet.style.height = Math.min(sheet.scrollHeight, $('post').clientHeight - 40 - 44 - 50) + 'px'; };
-const wrote = () => { job++; lines.forEach(l => upTo(l, l.g.length)); $('all').classList.add('gone'); document.querySelector('#ink .again').classList.remove('wait'); };
+const fit = () => { sheet.style.height = Math.min(sheet.scrollHeight, $('post').clientHeight - 40 - 44 - 6) + 'px'; };
+const wrote = () => { job++; lines.forEach(l => upTo(l, l.g.length)); document.querySelector('#ink .again').classList.remove('wait'); };
 const write = () => { const me = ++job; let li = 0, n = 0, heard = -1, stuck = 0, then = performance.now(), rest = 250;
   const step = now => { if (me !== job) return; let d = Math.min(now - then, 100); then = now;
     const m = !lost && VOICE.marks[li];
@@ -398,12 +413,12 @@ const write = () => { const me = ++job; let li = 0, n = 0, heard = -1, stuck = 0
       if (n >= l.g.length) { upTo(l, l.g.length); li++; n = 0; rest = 320; if (li === lines.length) return wrote(); } }
     requestAnimationFrame(step); }; requestAnimationFrame(step); };
 for (const e of ['wheel', 'touchmove', 'keydown']) sheet.addEventListener(e, () => follow = false, { passive: true });
-$('all').onclick = () => { follow = false; wrote(); };
 document.fonts?.load?.('500 22px Caveat');
-const read = now => { if (voice && now !== true) { voice.currentTime = 0; voice.muted = muted; lost = false; voice.play().catch(() => lost = true); } $('post').classList.add('read'); rain = 1; follow = true; lines.forEach(l => upTo(l, 0)); $('all').classList.remove('gone'); document.querySelector('#ink .again').classList.add('wait'); sheet.style.height = 0; sheet.scrollTop = 0; void sheet.offsetHeight; fit(); if (now === true || calm) wrote(); else { const me = ++job; setTimeout(() => me === job && write(), 1800); } };
+const read = now => { if (voice && now !== true) { voice.currentTime = 0; voice.muted = muted; lost = false; voice.play().catch(() => lost = true); } $('post').classList.add('read'); rain = 1; follow = true; lines.forEach(l => upTo(l, 0)); document.querySelector('#ink .again').classList.add('wait'); sheet.style.height = 0; sheet.scrollTop = 0; void sheet.offsetHeight; fit(); if (now === true || calm) wrote(); else { const me = ++job; setTimeout(() => me === job && write(), 1800); } };
+addEventListener('resize', () => stage === 6 && areas());
 addEventListener('resize', () => $('post').classList.contains('read') && fit());
 $('env').onclick = () => { read(); if (!voice) [72, 76, 79, 84].forEach((m, i) => note(m, i * .18, .22, 2.4)); burst(W / 2, H * .5, 50, 9); };
-const reset = () => { job++; hush(); $('post').classList.remove('read'); $('s3').classList.remove('done'); fls.forEach(f => { f.classList.remove('open'); delete f.dataset.w; }); opened = 0; cgs.forEach(c => c.classList.remove('out')); heartOn = 0; turn = 0; tick = 0; lit = .25;
+const reset = () => { job++; hush(); clearTimeout(loveT); $('love').classList.remove('on'); $('post').classList.remove('read'); $('s3').classList.remove('done'); fls.forEach(f => { f.classList.remove('open'); delete f.dataset.w; }); opened = 0; cgs.forEach(c => c.classList.remove('out')); heartOn = 0; turn = 0; tick = 0; lit = .25;
   $('toCake').disabled = $('toPost').disabled = true; $('wish').textContent = 'Seven flowers, seven wishes. Tap one.'; $('ch').textContent = 'Make a wish'; $('cp').textContent = 'Take your time. Then swipe across the candles to blow them out.'; go(0); draw(); frost(); };
 draw(); frost(); requestAnimationFrame(frame);
 
