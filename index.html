@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>For you, at midnight</title>
+<meta name="claude:search" content="An interactive birthday card set in a garden at night. The reader turns a moon-shaped clock to midnight, opens seven flowers that each hold a wish, blows out the candles on a cake and opens a letter. Deep teal sky, rose flowers, music-box sound. Also: birthday web page, digital greeting card, e-card.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Figtree:wght@400;600&family=Yeseva+One&display=swap">
+<style>
+:root{color-scheme:dark;--night:#08262d;--sky:#0f4650;--rose:#f58ba3;--deep:#c93f63;--moon:#fff0d2;--ink:#fff6ea}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:var(--night);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#world{position:relative;height:100%;overflow:hidden;background:linear-gradient(#08262d,#0f4650 58%,#2c6f70)}
+#world>canvas,#land{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#land{top:auto;bottom:0;height:46%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--moon);outline-offset:4px;border-radius:12px}
+h1{font:400 clamp(34px,8.5vw,58px)/1.08 "Yeseva One",Georgia,serif;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:balance}
+
+#moon{--d:min(72vw,42vh);position:absolute;left:50%;top:47%;width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);touch-action:none;cursor:grab;border-radius:50%;transition:transform 1.6s cubic-bezier(.5,0,.2,1),opacity 1s}
+#moon:active{cursor:grabbing}
+#moon svg{display:block;width:100%;height:100%;overflow:visible}
+[data-s="1"] #moon{transform:translateY(-26vh) scale(.5)}
+[data-s="2"] #moon{transform:translateY(-36vh) scale(.3)}
+[data-s="3"] #moon,[data-s="4"] #moon{transform:translateY(-44vh) scale(.2);opacity:0}
+body:not([data-s="0"]) #moon{pointer-events:none}
+
+.say{position:absolute;left:0;right:0;padding:0 24px;text-align:center;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .8s,transform .8s,visibility .8s}
+[data-s="0"] .s0,[data-s="1"] .s1,[data-s="2"] .s2,[data-s="3"] .s3{opacity:1;visibility:visible;transform:none;transition-delay:.5s}
+.say p{max-width:30em;margin:12px auto 0}
+.s0.top{top:7%}.s0.low{top:71%}
+.s1{top:36%}
+.s2{top:19%}
+.s3{top:15%}
+.s2 #wish{font:400 clamp(25px,6vw,38px)/1.2 "Yeseva One",Georgia,serif;max-width:17em;min-height:3.6em;display:grid;place-content:center}
+#wish.in{animation:in .7s}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.go{display:inline-block;margin-top:22px;padding:13px 26px;min-height:48px;border-radius:99px;background:var(--rose);color:#3b0716;font-weight:600;transition:opacity .6s,transform .2s}
+.go:hover{background:#ffa5b8}.go:active{transform:scale(.96)}
+.go[disabled]{opacity:0;pointer-events:none}
+
+#garden{position:absolute;left:50%;bottom:0;width:min(100%,820px);height:46%;transform:translate(-50%,58%);pointer-events:none;transition:transform 1.8s cubic-bezier(.3,1.1,.4,1)}
+[data-s="2"] #garden{transform:translate(-50%,0)}[data-s="3"] #garden,[data-s="4"] #garden{transform:translate(-50%,24%)}
+.fl{position:absolute;bottom:-3%;width:23%;max-width:150px;height:var(--h);transform:translateX(-50%)}
+.fl svg{position:absolute;bottom:0;left:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.fl .stem{animation:sway 6s ease-in-out infinite alternate;transform-origin:50px 300px}
+@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+.fl button{position:absolute;left:50%;top:-12px;width:min(92%,96px);height:min(70%,110px);transform:translateX(-50%);display:none}
+[data-s="2"] .fl button{display:block;pointer-events:auto}
+.pt{transform:scale(.01);transition:transform 1.1s cubic-bezier(.2,1.5,.4,1)}
+.open .pt{transform:none}
+.bud{transition:transform .5s}.open .bud{transform:scale(0)}
+[data-s="2"] .fl:not(.open) .bud{animation:beat 1.8s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.22)}}
+
+#cake{position:absolute;left:50%;bottom:3%;width:min(86vw,44vh,390px);transform:translate(-50%,130%);transition:transform 1.4s cubic-bezier(.3,1.2,.4,1);touch-action:none}
+[data-s="3"] #cake{transform:translate(-50%,0)}
+#cake>svg{display:block;width:100%;overflow:visible}
+.cd{position:absolute;top:-4%;width:16%;height:40%;transform:translateX(-50%);visibility:hidden}
+[data-s="3"] .cd{visibility:visible}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:fl .5s ease-in-out infinite alternate;transition:opacity .3s}
+@keyframes fl{from{transform:scale(1,.92) skewX(-3deg)}to{transform:scale(.92,1.08) skewX(3deg)}}
+.out .flame,.out .halo{opacity:0;animation:none}
+
+#post{position:absolute;inset:0;display:grid;place-items:center;padding:20px 16px;opacity:0;visibility:hidden;transition:opacity .8s .3s,visibility .8s .3s}
+[data-s="4"] #post{opacity:1;visibility:visible}
+#env{width:min(80vw,380px);text-align:center;font-size:18px}
+#env{margin-bottom:12vh}#env svg{display:block;width:100%;margin-top:18px;overflow:visible}
+#env:hover svg{transform:translateY(-4px)}#env svg{transition:transform .3s}
+#paper{display:none;width:min(100%,540px);max-height:100%;overflow:auto;background:#fff5e6;color:#3a1520;border-radius:6px;padding:clamp(24px,6vw,44px);box-shadow:0 14px 0 -6px #06191e88;font:500 clamp(23px,5.6vw,27px)/1.32 Caveat,"Segoe Print",cursive;user-select:text;-webkit-user-select:text;animation:up 1s cubic-bezier(.2,1,.3,1)}
+@keyframes up{from{transform:translateY(60vh)}}
+#paper p{margin:0 0 .75em;text-wrap:pretty}
+#paper .sign{font-size:1.45em;font-weight:600;color:var(--deep);margin:0}
+#paper .again{font:600 16px Figtree,sans-serif;color:#a02a4b;min-height:44px;margin-top:14px;text-decoration:underline;text-underline-offset:4px}
+.read #env{display:none}.read #paper{display:block}
+#snd{position:absolute;right:12px;top:12px;width:44px;height:44px;display:grid;place-items:center;z-index:5}
+#snd svg{width:24px}#snd[aria-pressed=true] .w{display:none}#snd[aria-pressed=false] .x{display:none}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+</head>
+<body data-s="0">
+<div id="world">
+  <canvas id="cv"></canvas>
+  <svg id="land" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M-900 210Q-500 90-120 170T520 130T1100 150T2100 120V400H-900Z" fill="#266466"/>
+    <g id="trees" fill="#1b5254"></g>
+    <path d="M-900 260Q-300 150 260 225T980 200T2100 230V400H-900Z" fill="#174b4c"/>
+    <path d="M-900 320Q-100 240 480 300T1300 280T2100 310V400H-900Z" fill="#0d3638"/>
+  </svg>
+
+  <div id="moon" role="slider" tabindex="0" aria-label="Clock. Turn the long hand to midnight" aria-valuemin="30" aria-valuemax="60" aria-valuenow="30" aria-valuetext="11:30">
+    <svg viewBox="-100 -100 200 200" aria-hidden="true">
+      <defs><radialGradient id="mg" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#f6d9ae"/></radialGradient>
+      <radialGradient id="hg"><stop offset=".55" stop-color="#ffeecb" stop-opacity=".34"/><stop offset="1" stop-color="#ffeecb" stop-opacity="0"/></radialGradient></defs>
+      <circle r="165" fill="url(#hg)"/><circle r="98" fill="url(#mg)"/>
+      <g fill="#e9c697" opacity=".55"><circle cx="-42" cy="-30" r="17"/><circle cx="38" cy="36" r="23"/><circle cx="-30" cy="46" r="10"/><circle cx="48" cy="-34" r="9"/><circle cx="8" cy="-52" r="6"/></g>
+      <g id="ticks" stroke="#7a2440" stroke-linecap="round"></g>
+      <g id="hh"><path d="M0 8V-44" stroke="#7a2440" stroke-width="7" stroke-linecap="round"/></g>
+      <g id="mh"><path d="M0 12V-70" stroke="#c93f63" stroke-width="5" stroke-linecap="round"/><path d="M0-66C-13-80-9-92 0-84C9-92 13-80 0-66Z" fill="#c93f63"/></g>
+      <circle r="6.5" fill="#7a2440"/>
+    </svg>
+  </div>
+
+  <div class="say s0 top"><h1>Midnight is taking too long</h1></div>
+  <div class="say s0 low"><p>Take the long hand by its heart and turn it round to 12.</p></div>
+  <div class="say s1"><h1 id="hb"></h1><p>It's officially your day. I grew you something.</p><button class="go" data-go="2">Come and see</button></div>
+  <div class="say s2"><p id="wish" aria-live="polite">Seven flowers, seven wishes. Tap one.</p><button class="go" data-go="3" id="toCake" disabled>There's cake too</button></div>
+  <div class="say s3"><h1 id="ch">Make a wish</h1><p id="cp">Take your time. Then swipe across the candles to blow them out.</p><button class="go" data-go="4" id="toPost" disabled>One last thing</button></div>
+
+  <div id="garden"></div>
+  <div id="cake"></div>
+
+  <div id="post">
+    <button id="env"><span>Tap to open your letter</span><svg viewBox="0 0 320 210" aria-hidden="true"><rect width="320" height="210" rx="10" fill="#f58ba3"/><path d="M0 200L130 95H190L320 200Q320 210 310 210H10Q0 210 0 200Z" fill="#ffa9bb"/><path d="M4 4Q160 0 316 4L176 122Q160 134 144 122Z" fill="#e06a87"/><circle cx="160" cy="118" r="27" fill="#a02a4b"/><path d="M160 132C138 116 146 102 160 112C174 102 182 116 160 132Z" fill="#ffd3dc"/></svg></button>
+    <article id="paper"></article>
+  </div>
+  <button id="snd" aria-pressed="false" aria-label="Mute sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9Z"/><path class="w" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="x" d="m17 9.5 5 5m0-5-5 5"/></svg></button>
+</div>
+<script>
+{
+/* ---------- The words: change anything here ---------- */
+const NAME = "Ayaa";                   // her name, in the title and the letter
+const FROM = "Zeeshan";
+const WISHES = [
+  "May this year be gentle with you.",
+  "May every dua you've kept quiet be answered.",
+  "May you laugh until you forget what was funny.",
+  "May Allah keep everyone you love safe and close.",
+  "May the hard days be short, and never faced alone.",
+  "May you see yourself the way I see you, even for a minute.",
+  "And if I only get one: may Allah keep you happy, always."
+];
+const LETTER = [
+  NAME ? NAME + "," : "To my favourite person,",
+  "I read a lot of birthday wishes looking for the right one. They were all nice. None of them were about you.",
+  "So I made you a midnight instead, with a moon you can move and flowers that won't fade.",
+  "You are my favourite person. Today it's your birthday, so I have an excuse to say it. But it's just as true on all the ordinary days.",
+  "I hope this year gives you what you've been asking for, and a few good things you never thought to ask for.",
+  "And inshallah, I get to wish you on the next one, and on every one after that.",
+  "Happy birthday."
+];
+/* ----------------------------------------------------- */
+const $ = i => document.getElementById(i), B = document.body, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('hb').textContent = 'Happy birthday, ' + (NAME || 'my favourite person');
+for (const t of LETTER) { const p = document.createElement('p'); p.textContent = t; $('paper').append(p); }
+{ const p = document.createElement('p'); p.className = 'sign'; p.textContent = FROM; const b = document.createElement('button'); b.className = 'again'; b.textContent = 'Turn back the clock'; b.onclick = () => reset(); $('paper').append(p, b); }
+
+/* sound */
+let ac, muted = false, master;
+const wake = () => { try { if (!ac) { ac = new (window.AudioContext || webkitAudioContext)(); master = ac.createGain(); master.gain.value = muted ? 0 : .5; master.connect(ac.destination); } if (ac.state !== 'running') ac.resume().catch(() => {}); } catch {} };
+for (const e of ['pointerdown', 'pointerup', 'keydown', 'click']) addEventListener(e, wake, true);
+const note = (m, at = 0, v = .3, len = 1.8) => { if (!ac) return; const t = ac.currentTime + at + .02, f = 440 * 2 ** ((m - 69) / 12);
+  [[1, v], [2, v * .35], [4.02, v * .14]].forEach(([k, g]) => { const o = ac.createOscillator(), a = ac.createGain(); o.frequency.value = f * k; a.gain.setValueAtTime(0, t); a.gain.linearRampToValueAtTime(g, t + .008); a.gain.exponentialRampToValueAtTime(.0001, t + len / Math.sqrt(k)); o.connect(a).connect(master); o.start(t); o.stop(t + len); }); };
+const tune = () => { let t = .7; const q = .5; [[67,.75],[67,.25],[69,1],[67,1],[72,1],[71,2],[67,.75],[67,.25],[69,1],[67,1],[74,1],[72,2],[67,.75],[67,.25],[79,1],[76,1],[72,1],[71,1],[69,1.6],[77,.75],[77,.25],[76,1],[72,1],[74,1],[72,3]].forEach(([m, d]) => { note(m + 5, t, .26); t += d * q; });
+  [[1,60],[4,55],[7,55],[10,60],[13,60],[16,65],[19.6,60],[21.6,60]].forEach(([b, m]) => note(m + 5, .7 + b * q, .13, 2.6)); };
+const puff = () => { if (!ac) return; const n = ac.sampleRate * .35, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 2 * .25; const s = ac.createBufferSource(), f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 900; s.buffer = b; s.connect(f).connect(master); s.start(); };
+$('snd').onclick = () => { muted = !muted; $('snd').setAttribute('aria-pressed', muted); if (master) master.gain.value = muted ? 0 : .5; };
+
+/* sky */
+const cv = $('cv'), cx = cv.getContext('2d'), R = Math.random; let W, H, lit = .25, ps = [], heart = [], heartOn = 0, stage = 0;
+const stars = Array.from({ length: 170 }, () => ({ x: R(), y: R() ** 1.3 * .72, r: .5 + R() * 1.4, p: R() * 6.3, k: R() }));
+const flies = Array.from({ length: 16 }, () => ({ x: R(), y: .6 + R() * .35, p: R() * 6.3 }));
+const size = () => { const d = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); };
+const ro = new ResizeObserver(size); ro.observe(cv); size();
+const cols = ['#f58ba3', '#ffc2cf', '#ff6f8f', '#fff0d2', '#ffb08a'];
+const burst = (x, y, n, s) => { for (let i = 0; i < n; i++) { const a = R() * 6.3, v = s * (.35 + R() * .65); ps.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 3 + R() * 5, a: R() * 6, s: R() * .1 - .05, c: cols[i % 5], l: 1, f: .004 + R() * .004 }); } };
+const heartPt = i => { const t = i / 30 * Math.PI * 2, s = Math.min(W * .46, H * .25, 330) / 16; return [W / 2 + 16 * Math.sin(t) ** 3 * s, H * .27 - (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * s * .95]; };
+let rain = 0, last = 0;
+const frame = t => {
+  const dt = Math.min((t - last) / 16.7, 3) || 1; last = t; cx.clearRect(0, 0, W, H);
+  cx.fillStyle = '#fff6e2';
+  for (const s of stars) if (s.k < lit) { cx.globalAlpha = calm ? .7 : .45 + .45 * Math.sin(t / 900 + s.p); cx.beginPath(); cx.arc(s.x * W, s.y * H, s.r, 0, 7); cx.fill(); }
+  if (stage) { cx.fillStyle = '#ffe9a8'; for (const f of flies) { cx.globalAlpha = Math.max(0, Math.sin(t / 700 + f.p)) * .8; cx.beginPath(); cx.arc((f.x + Math.sin(t / 4000 + f.p) * .05) * W, (f.y + Math.cos(t / 3000 + f.p * 2) * .03) * H, 2, 0, 7); cx.fill(); } }
+  if (heartOn && stage === 3) { heartOn = Math.min(1, heartOn + (calm ? 1 : .009 * dt)); const e = 1 - (1 - heartOn) ** 3, pts = heart.map((h, i) => { const q = heartPt(i); return [h[0] + (q[0] - h[0]) * e, h[1] + (q[1] - h[1]) * e]; });
+    cx.globalAlpha = Math.max(0, heartOn - .8) * 2; cx.strokeStyle = '#f58ba3'; cx.lineWidth = 1.2; cx.beginPath(); pts.forEach((p, i) => i ? cx.lineTo(...p) : cx.moveTo(...p)); cx.closePath(); cx.stroke();
+    cx.fillStyle = '#fff0d2'; pts.forEach((p, i) => { cx.globalAlpha = .75 + .25 * Math.sin(t / 400 + i); cx.beginPath(); cx.arc(...p, 2.6, 0, 7); cx.fill(); }); }
+  if (rain && !calm && ps.length < 60 && R() < .035 * dt) ps.push({ x: R() * W, y: -10, vx: R() - .5, vy: .6, r: 4 + R() * 4, a: 0, s: R() * .06 - .03, c: cols[R() * 5 | 0], l: 1, f: .0012 });
+  ps = ps.filter(p => p.l > 0 && p.y < H + 20);
+  for (const p of ps) { p.vx *= .975 ** dt; p.vy = p.vy * .975 ** dt + .028 * dt; p.x += (p.vx + Math.sin(t / 700 + p.a) * .3) * dt; p.y += p.vy * dt; p.a += p.s * dt; p.l -= p.f * dt; cx.globalAlpha = Math.max(0, Math.min(1, p.l * 2)); cx.fillStyle = p.c; cx.beginPath(); cx.ellipse(p.x, p.y, p.r, p.r * .55, p.a, 0, 7); cx.fill(); }
+  cx.globalAlpha = 1; requestAnimationFrame(frame);
+};
+
+/* scenery */
+$('trees').innerHTML = [[90,1],[130,.75],[330,.9],[905,1.05],[950,.8],[1080,.95],[640,.6]].map(([x, s]) => `<path transform="translate(${x} 235) scale(${s})" d="M0-150C20-100 22-40 12 0H-12C-22-40-20-100 0-150Z"/>`).join('');
+$('ticks').innerHTML = Array.from({ length: 12 }, (_, i) => `<path d="M0-${i % 3 ? 86 : 82}V-91" stroke-width="${i % 3 ? 2 : 4}" transform="rotate(${i * 30})"/>`).join('');
+
+/* flowers */
+const ring = (n, d, off, delay) => Array.from({ length: n }, (_, i) => `<g transform="rotate(${off + i * 360 / n})"><path class="pt" style="transition-delay:${delay + i * .03}s" ${d}/></g>`).join('');
+const pet = (l, w) => `M0 0C${-w} ${-l * .3} ${-w} ${-l} 0 ${-l}C${w} ${-l} ${w} ${-l * .3} 0 0Z`;
+const heads = {
+  daisy: () => ring(14, `d="${pet(42, 9)}" fill="#fff3e0"`, 0, 0) + `<g class="pt" style="transition-delay:.3s"><circle r="12" fill="#f2a63b"/><circle r="7" cx="-2" cy="-2" fill="#ffc766"/></g>`,
+  peony: () => ring(9, `d="${pet(46, 24)}" fill="#e0587a"`, 0, 0) + ring(8, `d="${pet(36, 19)}" fill="#f58ba3"`, 20, .15) + ring(7, `d="${pet(25, 14)}" fill="#ffb3c2"`, 5, .3) + ring(5, `d="${pet(14, 9)}" fill="#ffd9e0"`, 0, .45),
+  tulip: () => `<g transform="translate(0 22)"><path class="pt" d="M0 0C-38-6-36-44-27-66C-12-54-4-40 0-26C4-40 12-54 27-66C36-44 38-6 0 0Z" fill="#e8553f"/><path class="pt" style="transition-delay:.15s" d="M0 0C-24-14-20-52 0-72C20-52 24-14 0 0Z" fill="#ff8468"/></g>`,
+  cosmos: () => ring(8, `d="M0 0C-8-14-18-30-13-44L-5-41L0-46L5-41L13-44C18-30 8-14 0 0Z" fill="#ff9fb4" stroke="#e0587a" stroke-width=".8"`, 0, 0) + `<circle class="pt" style="transition-delay:.3s" r="8" fill="#ffc766"/>`,
+  rose: () => ring(5, `d="${pet(43, 32)}" fill="#a02a4b"`, 0, 0) + ring(5, `d="${pet(33, 25)}" fill="#c93f63"`, 36, .15) + ring(4, `d="${pet(23, 18)}" fill="#de5c7d"`, 10, .3) + `<path class="pt" style="transition-delay:.5s" d="M-6 3C-10-8 8-12 8-1C8 7-3 6-2 0" fill="none" stroke="#8a1f3e" stroke-width="2.5" stroke-linecap="round"/>`
+};
+const plan = [['cosmos', 9, 62], ['tulip', 22.5, 84], ['daisy', 36, 58], ['peony', 50, 92], ['rose', 64, 62], ['cosmos', 77.5, 86], ['daisy', 91, 64]];
+const budc = { daisy: '#fff3e0', peony: '#f58ba3', tulip: '#ff8468', cosmos: '#ff9fb4', rose: '#c93f63' };
+$('garden').innerHTML = plan.map(([k, x, h], i) => `<div class="fl" style="left:${x}%;--h:${h}%"><svg viewBox="0 0 100 300" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><g class="stem" style="animation-delay:${-i * 1.3}s"><path d="M50 50Q${i % 2 ? 40 : 60} 170 50 700" stroke="#4f9a72" stroke-width="5" fill="none"/><path d="M50 190C20 185 8 160 6 138C32 142 48 160 50 190Z" fill="#3d8562"/><path d="M50 230C80 224 92 200 94 180C68 184 52 200 50 230Z" fill="#5fae82"/><g transform="translate(50 50)"><g class="bud"><path d="M0 14C-17 4-14-18 0-32C14-18 17 4 0 14Z" fill="${budc[k]}"/><path d="M0 18C-19 10-17-6-12-12C-8-2-4 2 0 4C4 2 8-2 12-12C17-6 19 10 0 18Z" fill="#4f9a72"/></g>${heads[k]()}</g></g></svg><button aria-label="Open flower ${i + 1}"></button></div>`).join('');
+const fls = [...document.querySelectorAll('.fl')]; let opened = 0;
+fls.forEach((f, i) => f.querySelector('button').onclick = e => {
+  let w = f.dataset.w; if (w === undefined) { w = f.dataset.w = opened++; f.classList.add('open'); note([72, 74, 76, 79, 81, 84, 88][w], 0, .3); note([60, 62, 64, 67, 69, 72, 76][w], .12, .2);
+    const r = e.currentTarget.getBoundingClientRect(); burst(r.x + r.width / 2, r.y + r.height / 2, 14, 3.5); }
+  const p = $('wish'); p.textContent = WISHES[w]; p.classList.remove('in'); void p.offsetWidth; p.classList.add('in');
+  if (opened === fls.length) setTimeout(() => $('toCake').disabled = false, 1800);
+});
+
+/* cake */
+const cxs = [90, 145, 200, 255, 310];
+$('cake').innerHTML = `<svg viewBox="0 0 400 330" aria-hidden="true"><defs><radialGradient id="ha"><stop offset="0" stop-color="#ffdf95" stop-opacity=".6"/><stop offset="1" stop-color="#ffdf95" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="200" cy="312" rx="196" ry="17" fill="#d9b98f"/><ellipse cx="200" cy="306" rx="196" ry="17" fill="#fff0d2"/>
+<path d="M28 210V296Q28 308 200 308T372 296V210Z" fill="#f58ba3"/><path d="M290 210H372V296Q372 303 290 306Z" fill="#de6d89"/>
+<path d="M28 205Q28 196 40 196H360Q372 196 372 205V226Q360 250 346 228Q332 214 318 236Q302 262 286 232Q272 216 258 232Q242 250 228 230Q214 214 200 238Q184 264 168 232Q154 214 140 230Q126 250 112 232Q98 216 84 238Q68 258 54 230Q42 214 28 228Z" fill="#fff5e6"/>
+<path d="M62 128V198Q62 208 200 208T338 198V128Z" fill="#ffc2cf"/><path d="M272 128H338V198Q338 204 272 206Z" fill="#f3a3b5"/>
+<path d="M62 124Q62 112 78 112H322Q338 112 338 124V142Q326 164 312 144Q298 130 284 150Q270 172 254 146Q240 132 226 146Q212 160 200 144Q186 130 172 148Q156 170 142 146Q128 130 114 146Q100 162 86 144Q74 132 62 144Z" fill="#fff5e6"/>
+${[60, 110, 160, 210, 260, 310, 345].map((x, i) => `<g transform="translate(${x} ${276 + i % 2 * 6})"><circle r="8" fill="${i % 2 ? '#fff5e6' : '#a02a4b'}"/><circle r="3" fill="#ffc766"/></g>`).join('')}
+${cxs.map((x, i) => `<g class="cg" transform="translate(${x} 0)"><circle class="halo" cy="38" r="46" fill="url(#ha)" style="transition:opacity .4s"/><rect x="-6" y="58" width="12" height="60" rx="3" fill="${i % 2 ? '#fff5e6' : '#c93f63'}"/><path d="M-6 76L6 68V76L-6 84ZM-6 96L6 88V96L-6 104Z" fill="${i % 2 ? '#f58ba3' : '#ffd3dc'}"/><path d="M0 58V48" stroke="#3a1520" stroke-width="2"/><path class="flame" style="animation-delay:${-i * .17}s" d="M0 52C-13 44-9 28 0 14C9 28 13 44 0 52Z" fill="#ffb347"/><path class="flame" style="animation-delay:${-i * .2}s" d="M0 51C-6 46-5 38 0 30C5 38 6 46 0 51Z" fill="#fff6d8"/></g>`).join('')}</svg>` + cxs.map((x, i) => `<button class="cd" style="left:${x / 4}%" aria-label="Blow out candle ${i + 1}"></button>`).join('');
+const cgs = [...document.querySelectorAll('.cg')], cds = [...document.querySelectorAll('.cd')];
+const blow = i => {
+  if (stage !== 3 || i < 0 || cgs[i].classList.contains('out')) return; cgs[i].classList.add('out'); puff(); note(76 - i * 2, .05, .16);
+  if (cgs.every(c => c.classList.contains('out'))) { heart = Array.from({ length: 30 }, (_, k) => { const r = cds[k % 5].getBoundingClientRect(); return [r.x + r.width / 2, r.y + 20]; }); heartOn = .001; lit = 1;
+    $('ch').textContent = 'Ameen'; $('cp').textContent = 'Whatever you asked for, I asked for it too.';
+    [67, 72, 76, 79, 84].forEach((m, k) => note(m, .5 + k * .16, .24, 2.6)); setTimeout(() => $('toPost').disabled = false, 2200); }
+};
+cds.forEach((c, i) => c.onclick = () => blow(i));
+$('cake').addEventListener('pointerdown', e => { try { e.target.releasePointerCapture(e.pointerId); } catch {} });
+addEventListener('pointermove', e => { if (stage === 3 && (e.buttons || e.pointerType === 'touch')) blow(cds.indexOf(document.elementFromPoint(e.clientX, e.clientY))); });
+
+/* clock */
+const moon = $('moon'); let turn = 0, tick = 0, held = false;
+const setTurn = v => { if (stage) return; turn = Math.max(0, Math.min(180, v)); if (turn > 175) turn = 180; draw(); const n = turn / 12 | 0; if (n !== tick) { tick = n; note(84 + n % 2 * 3, 0, .08, .25); } if (turn === 180) { held = false; go(1); } };
+const draw = () => { $('mh').setAttribute('transform', `rotate(${180 + turn})`); $('hh').setAttribute('transform', `rotate(${345 + turn / 12})`); const m = 30 + Math.round(turn / 6); moon.setAttribute('aria-valuenow', m); moon.setAttribute('aria-valuetext', m > 59 ? 'Midnight' : '11:' + m); if (!stage) lit = .25 + turn / 180 * .6; };
+const aim = e => { const r = moon.getBoundingClientRect(), a = (Math.atan2(e.clientX - r.x - r.width / 2, -(e.clientY - r.y - r.height / 2)) * 180 / Math.PI + 360) % 360; if (a >= 180) setTurn(a - 180); else if (turn > 140 && a < 60) setTurn(180); };
+moon.addEventListener('pointerdown', e => { if (stage) return; held = true; try { moon.setPointerCapture(e.pointerId); } catch {} aim(e); });
+moon.addEventListener('pointermove', e => held && aim(e));
+for (const n of ['pointerup', 'pointercancel']) moon.addEventListener(n, () => held = false);
+moon.addEventListener('keydown', e => { const d = { ArrowRight: 6, ArrowUp: 6, ArrowLeft: -6, ArrowDown: -6, End: 180 }[e.key]; if (d) { e.preventDefault(); setTurn(turn + d); } });
+
+/* moving between scenes */
+const go = (s, quiet) => {
+  stage = s; B.dataset.s = s; rain = s > 0; if (s) { turn = 180; lit = Math.max(lit, .85); draw(); }
+  if (s === 1 && !quiet) { tune(); for (let i = 0; i < 6; i++) setTimeout(() => burst(W * (i ? .15 + R() * .7 : .5), H * (i ? .12 + R() * .35 : .45), i ? 34 : 70, i ? 7 : 10), i * 480); }
+  if (s === 3 && !quiet) note(72, .3, .2);
+};
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(+b.dataset.go));
+const read = () => { $('post').classList.add('read'); $('paper').scrollTop = 0; rain = 1; };
+$('env').onclick = () => { read(); [72, 76, 79, 84].forEach((m, i) => note(m, i * .18, .22, 2.4)); burst(W / 2, H * .5, 50, 9); };
+const reset = () => { $('post').classList.remove('read'); fls.forEach(f => { f.classList.remove('open'); delete f.dataset.w; }); opened = 0; cgs.forEach(c => c.classList.remove('out')); heartOn = 0; turn = 0; tick = 0; lit = .25;
+  $('toCake').disabled = $('toPost').disabled = true; $('wish').textContent = 'Seven flowers, seven wishes. Tap one.'; $('ch').textContent = 'Make a wish'; $('cp').textContent = 'Take your time. Then swipe across the candles to blow them out.'; go(0); draw(); };
+draw(); requestAnimationFrame(frame);
+
+/* keep her place if the page reloads itself */
+const hot = window.claude?.hot; hot?.snapshot?.(() => ({ s: stage, read: $('post').classList.contains('read') }));
+const start = d => { if (!d?.s) return; if (d.s > 2) { fls.forEach((f, i) => { f.classList.add('open'); f.dataset.w = i; }); opened = 7; } go(d.s, true); if (d.read) read(); };
+if (hot?.ready) hot.ready(start); else start(hot?.data ?? {});
+}
+</script>
+</body>
+</html>
